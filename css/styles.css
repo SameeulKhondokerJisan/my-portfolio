@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   Sameeul Khondoker Jisan — Portfolio styles
-   Design system: "Insight" — an analytics-report look for a Data Analyst.
+   Sameeul Khondoker Jisan: portfolio styles
+   Design system: "Insight", an analytics-report look for a Data Analyst.
    Emerald + amber data accents on graphite (dark) / warm paper (light).
    Bricolage Grotesque (display) · Inter (body) · IBM Plex Mono (data).
    ═══════════════════════════════════════════════════════════════════ */
@@ -133,7 +133,7 @@ body.menu-open .site-header{background:var(--bg);}
 .section-sub{color:var(--muted);font-size:clamp(.98rem,.95rem + .2vw,1.06rem);margin-top:.9rem;max-width:42rem;}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);}
 
-/* Scroll reveal — only hidden when JS is running (html.js), so content
+/* Scroll reveal: only hidden when JS is running (html.js), so content
    never disappears for visitors without JavaScript. */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
 .js .reveal.is-visible{opacity:1;transform:none;}
@@ -324,25 +324,11 @@ body.menu-open .site-header{background:var(--bg);}
 .pill{font-family:var(--font-m);font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);}
 .pill-plain{background:transparent;border-color:var(--line-strong);color:var(--dim);font-weight:500;}
 .mini-label{font-family:var(--font-m);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:.45rem;}
+.edu-thesis{font-size:.86rem;line-height:1.5;color:var(--muted);margin-bottom:.9rem;}
 .edu-item{padding:1rem 0;border-top:1px dashed var(--line-strong);}
 .edu-item:first-child{padding-top:0;border-top:0;}
 .edu-item:last-child{padding-bottom:0;}
 .edu-item:last-child .pills{margin-bottom:0;}
-
-/* ── Research ───────────────────────────────────────────────────── */
-.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;}
-.research-card{display:flex;flex-direction:column;gap:.75rem;min-width:0;padding:1.35rem;transition:border-color .25s;}
-.research-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);}
-.research-icon svg{width:21px;height:21px;}
-.research-card:nth-child(2) .research-icon{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line);}
-.research-card:nth-child(3) .research-icon{background:var(--sky-soft);color:var(--sky);border-color:var(--sky-line);}
-.research-card h3{font-size:1.1rem;line-height:1.25;}
-.research-card > p{font-size:.93rem;color:var(--muted);}
-.research-card > p.research-proof{margin-top:auto;padding-top:.85rem;border-top:1px dashed var(--line-strong);font-size:.86rem;}
-.research-proof b{display:block;margin-bottom:.35rem;font-family:var(--font-m);font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);}
-.research-proof a{color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent-line);}
-.research-now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1.25rem,3vw,2.25rem);margin-top:1rem;padding:clamp(1.15rem,2.6vw,1.6rem);}
-.research-now .tl-points{margin-bottom:0;}
 
 /* ── Credentials ────────────────────────────────────────────────── */
 .cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;}
@@ -398,7 +384,7 @@ textarea.input{min-height:150px;resize:vertical;}
 .input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
 .form-submit{width:100%;margin-top:1.1rem;}
 .form-submit[disabled]{opacity:.65;cursor:not-allowed;}
-/* Spam honeypot — visually hidden but still submitted; bots fill it, humans can't reach it */
+/* Spam honeypot: visually hidden but still submitted; bots fill it, humans can't reach it */
 .hp-field{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
 .form-status{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:10px;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere;}
 .form-status.pending{display:block;color:var(--muted);background:var(--surface-2);border:1px solid var(--line-strong);}
@@ -423,7 +409,7 @@ textarea.input{min-height:150px;resize:vertical;}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:200;max-width:calc(100vw - 32px);padding:.65rem 1.2rem;border-radius:999px;background:var(--text);color:var(--bg);font-family:var(--font-d);font-weight:600;font-size:.9rem;box-shadow:var(--shadow);opacity:0;transform:translate(-50%,16px);transition:opacity .3s,transform .3s var(--ease);pointer-events:none;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 
-/* ── Hover (real pointers only — no sticky hover on touch) ──────── */
+/* ── Hover (real pointers only, no sticky hover on touch) ──────── */
 @media (hover:hover) and (pointer:fine){
   .btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 12px 28px -12px var(--accent);}
   .btn-ghost:hover{border-color:var(--accent-line);color:var(--accent);transform:translateY(-2px);}
@@ -441,8 +427,8 @@ textarea.input{min-height:150px;resize:vertical;}
   .filter:hover{color:var(--text);border-color:var(--accent-line);}
   .filter.is-active:hover{color:var(--accent);}
   .case-media:hover img{transform:scale(1.03);}
-  .mini:hover,.research-card:hover{border-color:var(--accent-line);}
-  .research-proof a:hover,.more-note a:hover{border-bottom-color:var(--accent);}
+  .mini:hover{border-color:var(--accent-line);}
+  .more-note a:hover{border-bottom-color:var(--accent);}
 }
 
 /* ═══ Responsive ═══ */
@@ -463,7 +449,7 @@ textarea.input{min-height:150px;resize:vertical;}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:minmax(0,1fr);}
   .hero-panel{width:100%;max-width:600px;}
-  .research-grid,.research-now,.cred-grid{grid-template-columns:minmax(0,1fr);}
+  .cred-grid{grid-template-columns:minmax(0,1fr);}
 }
 @media (max-width:760px){
   .cases,.mini-grid{grid-template-columns:minmax(0,1fr);}
@@ -475,7 +461,7 @@ textarea.input{min-height:150px;resize:vertical;}
   .cert-grid{grid-template-columns:minmax(0,1fr);}
   .hero-cta .btn{flex:1 1 100%;}
   .nav-resume{display:none;}
-  /* A floating button on a phone always ends up covering content — skip it */
+  /* A floating button on a phone always ends up covering content, so skip it */
   .to-top{display:none;}
 }
 @media (max-width:540px){

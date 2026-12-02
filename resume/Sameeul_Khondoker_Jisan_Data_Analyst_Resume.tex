@@ -1,0 +1,323 @@
+%==============================================================================
+% Sameeul Khondoker Jisan | Resume (Data Analyst, two pages)
+% Built from the Master Default Resume template (same design); the master is unchanged.
+% Compile with: pdflatex Sameeul_Khondoker_Jisan_Data_Analyst_Resume.tex (twice)
+% Facts come from the master profile (profile.yaml) and the project READMEs.
+%==============================================================================
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[top=0.45in, bottom=0.45in, left=0.55in, right=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}     % scalable Type 1 fonts, so the PDF text layer is searchable
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}   % keeps a heading with its first lines at a page break
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% No hyphenation: a split word such as "classifi-cation" breaks ATS keyword matching
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+% Map ligatures (fi, ff, fl) to plain letters so ATS parsers read words correctly
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{
+    colorlinks = true,
+    urlcolor   = {blue!60!black},
+    linkcolor  = {blue!60!black},
+    pdftitle   = {Sameeul Khondoker Jisan - Resume (Data Analyst)},
+    pdfauthor  = {Sameeul Khondoker Jisan},
+    pdfsubject = {Data Analytics, Business Intelligence},
+    pdfkeywords= {Data Analyst, Data Analytics, Business Intelligence, SQL, Excel, Power BI, Tableau, Python, Data Visualization, Dashboards, KPI Reporting, A/B Testing, Statistics, ETL}
+}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+\setlist[itemize]{
+    leftmargin = 1.3em,
+    topsep     = 1pt,
+    itemsep    = 1pt,
+    parsep     = 0pt,
+    label      = \textbullet
+}
+
+% \workentry{Company}{Location}{Title}{Dates}
+\newcommand{\workentry}[4]{%
+    \needspace{4\baselineskip}%
+    \textbf{#1} \hfill {\small #2}\\[-1pt]%
+    \textit{#3} \hfill {\small\textit{#4}}%
+}
+
+% \project{Title}{URL}{Tools}
+\newcommand{\project}[3]{%
+    \needspace{3\baselineskip}%
+    \textbf{\href{#2}{#1}} \,\textbar\, {\small\textit{#3}}%
+}
+
+% \subhead{Text}: small label inside a section
+\newcommand{\subhead}[1]{%
+    {\small\bfseries #1}\par\vspace{1pt}%
+}
+
+\begin{document}
+
+%==============================================================================
+% HEADER
+%==============================================================================
+\begin{center}
+    {\huge\bfseries Sameeul Khondoker Jisan}\\[4pt]
+    {\large Data Analytics \,\textbar\, Business Intelligence \,\textbar\, Data Science}\\[4pt]
+    {\small
+        Mirpur, Dhaka, Bangladesh
+        \,\textbar\,
+        \href{mailto:mrkhondoker.prof@gmail.com}{mrkhondoker.prof@gmail.com}
+        \,\textbar\,
+        \href{tel:+8801767766680}{+880 1767-766680}
+    }\\[2pt]
+    {\small
+        \href{https://sameeulkhondokerjisan.github.io/my-portfolio/}{sameeulkhondokerjisan.github.io/my-portfolio}
+        \,\textbar\,
+        \href{https://www.linkedin.com/in/mrkhondoker/}{linkedin.com/in/mrkhondoker}
+        \,\textbar\,
+        \href{https://github.com/SameeulKhondokerJisan}{github.com/SameeulKhondokerJisan}
+    }
+\end{center}
+
+%==============================================================================
+% SUMMARY
+%==============================================================================
+\section{Summary}
+
+Final-year B.Sc.\ Software Engineering student majoring in Data Science at Daffodil International University
+(CGPA 3.55/4.00, graduating December 2026) and Data Science Intern at Codio AI Solution, building Python ETL
+pipelines and BI dashboards for product and business KPIs. Has completed six end-to-end analytics case studies
+on public data, each with SQL data preparation and quality rules, statistical analysis, an Excel model, a
+Tableau or Power BI report and a one-page memo with recommendations. Holds six IBM Professional Certificates,
+including IBM Data Analyst, and seeks a Data Analyst role.
+
+%==============================================================================
+% TECHNICAL SKILLS
+%==============================================================================
+\section{Technical Skills}
+
+\textbf{Analysis \& BI:} SQL (PostgreSQL, MySQL, DuckDB; joins, CTEs, window functions), Excel (formulas, pivot
+tables, scenario models), Google Sheets, Power BI (DAX, data modeling), Tableau, dashboards, data visualization,
+KPI reporting
+
+\smallskip
+\textbf{Data Preparation \& Quality:} ETL pipelines, data cleaning, data validation, data quality rules, data
+wrangling, exploratory data analysis, star schema design, Parquet, automation with Python
+
+\smallskip
+\textbf{Statistics \& Experimentation:} hypothesis testing, A/B testing, confidence intervals, bootstrap, power
+analysis, CUPED, linear and logistic regression, difference-in-differences, cohort analysis, RFM segmentation
+
+\smallskip
+\textbf{Python \& Machine Learning:} Python (Pandas, NumPy, SciPy, statsmodels, Scikit-learn, Matplotlib,
+Seaborn, Plotly, GeoPandas), Jupyter Notebook, forecasting, LightGBM, classification, K-means clustering,
+model evaluation
+
+\smallskip
+\textbf{Tools \& Communication:} Git/GitHub, Docker, Flask, REST APIs, Microsoft Office (Excel, PowerPoint, Word),
+documentation (data dictionaries, methodology notes, data quality logs), data storytelling, stakeholder reporting
+
+\smallskip
+\textbf{Languages:} English (professional working proficiency), Bengali (native)
+
+%==============================================================================
+% EXPERIENCE
+%==============================================================================
+\section{Professional Experience}
+
+\workentry{\href{https://codioaisolution.com/}{Codio AI Solution}}{Dhaka, Bangladesh (Hybrid)}%
+{Data Science Intern}{May 2026 -- Present}
+\begin{itemize}
+    \item Design and maintain Python ETL pipelines that ingest data from multiple sources.
+    \item Build BI dashboards that track product and business KPIs.
+    \item Run statistical and exploratory data analysis on production datasets and report findings to product and business teams.
+\end{itemize}
+
+\vspace{3pt}
+\workentry{\href{https://saiketsystems.in}{SaiKet Systems}}{Dhaka, Bangladesh}%
+{Data Science Intern}{Apr 2026 -- May 2026}
+\begin{itemize}
+    \item Cut preprocessing time 40\% on 50,000+ records through Python automation (Pandas, NumPy) of
+          missing-value imputation, outlier detection and data quality checks.
+    \item Improved reporting accuracy 30\% through pipeline fixes; evaluated models with precision, recall, F1-score
+          and ROC-AUC.
+    \item Prepared structured and semi-structured datasets for modeling through feature engineering and data wrangling.
+\end{itemize}
+
+\vspace{3pt}
+\workentry{\href{https://goedu.ac}{GoEdu}}{Remote}%
+{Photographer, Videographer \& Content Creator}{Feb 2025 -- Feb 2026}
+\begin{itemize}
+    \item Produced 50+ educational videos reaching 10,000+ learners.
+    \item Analyzed viewership and engagement with A/B tests and identified the retention drivers that grew viewership 25\%.
+\end{itemize}
+
+\vspace{3pt}
+\workentry{\href{https://www.ghitbd.com}{Golden Harvest InfoTech Limited}}{Dhaka, Bangladesh}%
+{Data Entry Operator}{Jan 2022 -- Dec 2022}
+\begin{itemize}
+    \item Managed 100,000+ records across multiple databases at 99.8\% accuracy with systematic verification.
+    \item Redesigned validation checklists and standardized data-entry procedures, cutting processing time 20\%.
+\end{itemize}
+
+%==============================================================================
+% PROJECTS
+%==============================================================================
+\section{Data Analytics Projects}
+
+\project{Olist E-commerce Retention \& Customer Lifetime Value}%
+{https://github.com/SameeulKhondokerJisan/olist-ecommerce-retention-analytics}%
+{SQL (DuckDB), Python, statsmodels, Excel, Power BI}
+\begin{itemize}
+    \item Built a DuckDB star schema (2 fact, 4 dimension tables) from 98,198 orders with 20 data quality rules, plus
+          SQL views for cohort retention, delivery KPIs, seller scorecards and month-over-month growth.
+    \item Found that 97.0\% of 94,983 customers ordered once and late orders averaged 2.27 stars against 4.29 on time.
+    \item Segmented customers with RFM and K-means, forecast lifetime value with BG/NBD and Gamma-Gamma models
+          (+3.3\% holdout error), and delivered an Excel business case and a Power BI project (14 DAX measures).
+\end{itemize}
+
+\vspace{3pt}
+\project{E-mail Campaign A/B Test \& Uplift Targeting}%
+{https://github.com/SameeulKhondokerJisan/email-campaign-ab-test-uplift}%
+{SQL (DuckDB), Python (statsmodels, LightGBM), Excel, Tableau}
+\begin{itemize}
+    \item Analyzed a randomized three-arm test on 64,000 customers: checked sample ratio and covariate balance,
+          then measured lift with Welch and z tests, bootstrap confidence intervals and Holm correction.
+    \item The men\textquotesingle s merchandise e-mail added \$0.77 spend per customer (95\% CI \$0.49 to \$1.06) and \$0.21 net profit per
+          customer mailed in an Excel P\&L model with a sensitivity grid; built a Tableau dashboard of the results.
+    \item An uplift model did not beat mailing everyone on held-out data (\$457 vs.\ \$504 per 1,000 customers), so the
+          recommendation was the blanket send.
+\end{itemize}
+
+\vspace{3pt}
+\project{Walmart M5 Demand Forecasting \& Inventory Policy}%
+{https://github.com/SameeulKhondokerJisan/walmart-demand-forecasting-inventory}%
+{SQL (DuckDB), Python, LightGBM, Excel, Power BI}
+\begin{itemize}
+    \item Unpivoted sales into 46.8M item-store-day rows in DuckDB and ran 14 quality rules; forecast 30,490 series
+          with a global LightGBM model, cutting error 26\% against the seasonal-naive baseline (0.625 vs.\ 0.847 WRMSSE).
+    \item Set safety stock from the forecast-error distribution so each ABC class met its service target (99.0\%~A,
+          96.8\%~B, 92.0\%~C); estimated \$3.28M of likely stockout cost; built an Excel inventory model and a Power
+          BI project (18 DAX measures).
+\end{itemize}
+
+\vspace{3pt}
+\project{US Airline Delay Propagation Analytics}%
+{https://github.com/SameeulKhondokerJisan/airline-delay-propagation-analytics}%
+{SQL (DuckDB), Python, LightGBM, Excel, Tableau}
+\begin{itemize}
+    \item Analyzed 14.1M US flights from 24 monthly Parquet files and linked 9.9M aircraft turns with SQL window
+          functions; late-arriving aircraft caused 39.5\% of delay minutes; built a Tableau workbook with 2 dashboards.
+    \item Trained a LightGBM model that flags high-risk flights from schedule data (AUC 0.721 vs.\ 0.648 baseline on a
+          later period); an Excel business case showed a blanket 15-minute turn buffer would cost airlines \$268M a year net.
+\end{itemize}
+
+\vspace{3pt}
+\project{HMDA Mortgage Approval \& Fair-Lending Analysis}%
+{https://github.com/SameeulKhondokerJisan/hmda-mortgage-approval-fair-lending}%
+{SQL (DuckDB), Python, statsmodels, Excel, Power BI}
+\begin{itemize}
+    \item Cleaned and validated 4.36M HMDA records with 16 quality rules and screened 3.1M home-purchase applications
+          to 2,568 lenders; Black applicants were denied 2.8 times as often as White applicants.
+    \item Fixed-effects regression and an Oaxaca-Blinder decomposition showed debt-to-income explains 3.8 of the
+          10.4-point Black-White gap; built an Excel policy simulator (four-fifths flags) and a Power BI project (22 DAX measures).
+\end{itemize}
+
+\vspace{3pt}
+\project{NYC Congestion Pricing Impact}%
+{https://github.com/SameeulKhondokerJisan/nyc-congestion-pricing-impact}%
+{SQL (DuckDB), Python, GeoPandas, Excel, Tableau}
+\begin{itemize}
+    \item Cleaned 283.8M taxi and ride-hail trip records in DuckDB (95.5\% passed the quality rules) and estimated the
+          effect of the Manhattan congestion toll with difference-in-differences, an event study and a placebo test.
+    \item Trips inside the zone got 4.2\% faster (95\% CI 2.6\% to 5.8\%) and riders paid \$0.61 more per zone trip,
+          not the full \$1.50; built a Tableau dashboard with a zone map and an Excel toll-scenario model.
+\end{itemize}
+
+\vspace{2pt}
+{\small\textbf{Also:}
+\href{https://github.com/SameeulKhondokerJisan/student-performance-analysis}{Student Performance Analysis \& Prediction App}
+(CatBoost, Flask, Docker);
+\href{https://github.com/SameeulKhondokerJisan/heart-failure-data-analysis}{Heart Failure Data Analysis \& Prediction}
+(logistic regression, 84\% test accuracy);
+\href{https://github.com/SameeulKhondokerJisan/finzy-personal-finance-analytics-dashboard}{Finzy: AI-Assisted Personal Finance Dashboard}
+(Next.js, PostgreSQL).}
+
+%==============================================================================
+% EDUCATION
+%==============================================================================
+\section{Education}
+
+\textbf{Bachelor of Science (B.Sc.) in Software Engineering, Major in Data Science} \hfill {\small\textit{Expected Dec 2026}}\\[-1pt]
+\href{https://daffodilvarsity.edu.bd}{Daffodil International University}, Dhaka \,\textbar\, CGPA 3.55/4.00\\[1pt]
+{\small\textit{Relevant coursework:} Statistical Analysis, Data Mining, Database Systems, Machine Learning,
+Artificial Intelligence, Algorithm Design}\par\vspace{1pt}
+{\small\raggedright\textit{Thesis (OralShift):} Cross-Dataset Generalization and Image-Quality Shift in Smartphone-Based
+Oral Lesion Screening: A Patient-Grouped Benchmark of CNN, Transformer and Hybrid Models\par}
+
+\vspace{3pt}
+\textbf{Higher Secondary Certificate (HSC), Science}, \href{https://dic.edu.bd}{Daffodil International College},
+Dhaka \,\textbar\, GPA 4.33/5.00 \hfill {\small\textit{2021}}\\[1pt]
+\textbf{Secondary School Certificate (SSC), Science}, \href{https://aahs.edu.bd}{Agargaon Adarsha High School},
+Dhaka \,\textbar\, GPA 3.89/5.00 \hfill {\small\textit{2019}}
+
+%==============================================================================
+% CERTIFICATIONS
+%==============================================================================
+\section{Certifications}
+
+\subhead{IBM Professional Certificates, Coursera}
+\begin{itemize}[topsep=0pt]
+    \item \href{https://coursera.org/verify/professional-cert/Z9B4IMTTBUZ6}{IBM Data Analyst} (11 courses)
+          \hfill {\small Mar 2026}
+    \item \href{https://coursera.org/verify/professional-cert/OOKWP56I7MGP}{IBM Data Science} (12 courses)
+          \hfill {\small Mar 2026}
+    \item \href{https://coursera.org/verify/professional-cert/34TJ036HZQMA}{IBM Machine Learning} (6 courses)
+          \hfill {\small Jul 2026}
+    \item \href{https://coursera.org/verify/professional-cert/HZVMOPEAHRS6}{IBM AI Engineering} (13 courses)
+          \hfill {\small May 2026}
+    \item \href{https://coursera.org/verify/professional-cert/9FL2EW331MBX}{IBM Generative AI Engineering}
+          (16 courses) \hfill {\small May 2026}
+    \item \href{https://coursera.org/verify/professional-cert/ADJH1ZK9SSUK}{IBM Deep Learning with PyTorch,
+          Keras and TensorFlow} (5 courses) \hfill {\small May 2026}
+\end{itemize}
+
+\vspace{2pt}
+\subhead{Other Training}
+\begin{itemize}[topsep=0pt]
+    \item \href{https://ude.my/UC-f0d7f8c6-6825-4c0c-990d-250c439679bb}{Complete 2026 Python Bootcamp: Learn
+          Python from Scratch}, Udemy (17.5 hours) \hfill {\small Mar 2026}
+    \item Microsoft \href{https://10minuteschool.com/certificate/67863ee3542fd}{Excel} and
+          \href{https://10minuteschool.com/certificate/67766165a0740}{PowerPoint} (Jan 2025),
+          \href{https://10minuteschool.com/certificate/63f48949a08d0}{Word} (Feb 2023), 10 Minute School
+    \item Google Sheets: Working with Formulas and Functions, GoEdu (with distinction) \hfill {\small Apr 2025}
+    \item GenAI \& Prompt Engineering; AI Workflows and Agents; Zero-Code App @ Vibe Coding; AI +
+          Superpresentations, \href{https://www.grameenphone.academy/}{Grameenphone Academy} \hfill {\small Jun 2026}
+\end{itemize}
+
+%==============================================================================
+% LEADERSHIP & ACTIVITIES
+%==============================================================================
+\section{Leadership \& Activities}
+
+\begin{itemize}
+    \item CDC Career Ambassador 2025, Career Development Center, DIU (Certificate of Achievement) \hfill {\small May 2026}
+    \item Campus Ambassador, GoEdu (Certificate of Appreciation) \hfill {\small Feb -- Jul 2025}
+    \item Participant, UIU CSE FEST 2025 Project Show and National Robotics Championship 2025 \hfill {\small Jan, Feb 2025}
+    \item Volunteer, DIU Job Utsob career fair, organizing and logistics teams \hfill {\small Nov 2024, Nov 2025}
+\end{itemize}
+
+\end{document}

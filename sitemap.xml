@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Single-page portfolio. Fragment URLs (/#about, /#projects, …) are not
-       valid separate sitemap entries — search engines resolve them to this
-       same page — so only the canonical URL is listed. -->
+  <!-- Single-page portfolio. Fragment URLs (/#about, /#projects, ...) are not
+       valid separate sitemap entries (search engines resolve them to this
+       same page), so only the canonical URL is listed. -->
   <url>
     <loc>https://sameeulkhondokerjisan.github.io/my-portfolio/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

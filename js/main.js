@@ -1,4 +1,4 @@
-/* Sameeul Khondoker Jisan — Portfolio scripts */
+/* Sameeul Khondoker Jisan: portfolio scripts */
 (function () {
   'use strict';
 
@@ -6,7 +6,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsIO = 'IntersectionObserver' in window;
 
-  /* matchMedia change listener — Safari < 14 only has addListener */
+  /* matchMedia change listener: Safari < 14 only has addListener */
   function onMediaChange(mq, fn) {
     if (mq.addEventListener) mq.addEventListener('change', fn);
     else if (mq.addListener) mq.addListener(fn);
@@ -20,7 +20,7 @@
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 
-  /* ── Theme toggle — icons are swapped by CSS via [data-theme] ── */
+  /* ── Theme toggle: icons are swapped by CSS via [data-theme] ── */
   const themeBtn  = document.getElementById('themeToggle');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   function applyTheme(t) {
@@ -36,7 +36,7 @@
       saveTheme(next);
     });
   }
-  /* Follow the OS theme live — until the visitor picks one themselves */
+  /* Follow the OS theme live, until the visitor picks one themselves */
   onMediaChange(window.matchMedia('(prefers-color-scheme: light)'), e => {
     const stored = readTheme();
     if (stored !== 'light' && stored !== 'dark') applyTheme(e.matches ? 'light' : 'dark');
@@ -61,7 +61,7 @@
     document.addEventListener('click', e => {
       if (isMenuOpen() && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
     });
-    /* Rotating a tablet to landscape can reveal the desktop nav — close the menu */
+    /* Rotating a tablet to landscape can reveal the desktop nav, so close the menu */
     onMediaChange(window.matchMedia('(min-width: 1081px)'), e => { if (e.matches) setMenu(false); });
   }
 
@@ -91,7 +91,7 @@
     });
   }
 
-  /* ── Scroll reveal — animate once ── */
+  /* ── Scroll reveal: animate once ── */
   const revealEls = document.querySelectorAll('.reveal');
   if (!supportsIO || reduceMotion) {
     revealEls.forEach(el => el.classList.add('is-visible'));
@@ -104,7 +104,7 @@
     revealEls.forEach(el => revealIO.observe(el));
   }
 
-  /* ── Active nav link — a thin band across the middle of the viewport, so
+  /* ── Active nav link: a thin band across the middle of the viewport, so
      even sections taller than the screen register as "current" ── */
   const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu nav > a[href^="#"]');
   if (supportsIO && navLinks.length) {
@@ -141,7 +141,7 @@
   function startPanel() {
     if (!panel || panel.classList.contains('is-in')) return;
     panel.classList.add('is-in');
-    /* The markup already holds the final values — reduced-motion visitors keep them */
+    /* The markup already holds the final values; reduced-motion visitors keep them */
     if (!reduceMotion) panel.querySelectorAll('[data-count]').forEach(countUp);
   }
   if (panel) {
@@ -178,7 +178,7 @@
     return ok;
   }
   function copyEmail() {
-    const done = () => showToast('Email copied — ' + EMAIL);
+    const done = () => showToast('Email copied: ' + EMAIL);
     const fail = () => showToast(EMAIL);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(EMAIL).then(done).catch(() => (fallbackCopy(EMAIL) ? done() : fail()));
@@ -221,7 +221,7 @@
   })();
 
   /* ------------------------------------------------------------------
-     Contact form — delivers the message straight to my Gmail inbox.
+     Contact form: delivers the message straight to my Gmail inbox.
 
      A GitHub Pages site is static: there is no server of mine that can send
      mail, so the form POSTs to FormSubmit, which relays it directly to the
@@ -248,23 +248,23 @@
     }
 
     /* Fallback: a Gmail compose window, pre-filled. Rendered as a link the
-       visitor clicks — auto-opening a tab here would be swallowed by popup
+       visitor clicks; auto-opening a tab here would be swallowed by popup
        blockers, since we are already past an await. */
     function offerGmail(name, subject, message, replyTo) {
-      const su = subject ? 'Portfolio: ' + subject + ' — from ' + name
-                         : 'Portfolio Contact — from ' + name;
-      const body = message + '\n\n— ' + name + (replyTo ? '\n' + replyTo : '');
+      const su = subject ? 'Portfolio: ' + subject + ', from ' + name
+                         : 'Portfolio contact from ' + name;
+      const body = message + '\n\n' + name + (replyTo ? '\n' + replyTo : '');
       const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' +
         encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(su) +
         '&body=' + encodeURIComponent(body);
 
       status.className = 'form-status error';
-      status.textContent = 'Couldn’t send that automatically. ';
+      status.textContent = "Couldn't send that automatically. ";
       const a = document.createElement('a');
       a.href = gmail; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.textContent = 'Compose it in Gmail instead';
       status.appendChild(a);
-      status.appendChild(document.createTextNode(' — or email me at ' + EMAIL + '.'));
+      status.appendChild(document.createTextNode(', or email me at ' + EMAIL + '.'));
     }
 
     form.addEventListener('submit', async function (e) {
@@ -283,9 +283,9 @@
         say('Please enter a valid email address so I can reply.', 'error');
         return;
       }
-      /* Honeypot — only bots tick this. Pretend it worked, send nothing. */
+      /* Honeypot: only bots tick this. Pretend it worked, send nothing. */
       if (data.get('botcheck')) {
-        say('Thanks — your message has been sent.', 'success');
+        say('Thanks, your message has been sent.', 'success');
         form.reset();
         return;
       }
@@ -301,8 +301,8 @@
             name: name,
             email: email,
             _replyto: email,
-            _subject: subject ? 'Portfolio: ' + subject + ' — from ' + name
-                              : 'Portfolio Contact — from ' + name,
+            _subject: subject ? 'Portfolio: ' + subject + ', from ' + name
+                              : 'Portfolio contact from ' + name,
             message: message,
             _template: 'table',
             _captcha: 'false',
@@ -311,7 +311,7 @@
         const out = await res.json().catch(() => ({}));
         /* FormSubmit returns success as the string "true" */
         if (res.ok && String(out.success) === 'true') {
-          say('Thanks — your message is on its way to my inbox. I’ll reply to ' + email + ' within a day.', 'success');
+          say("Thanks, your message is on its way to my inbox. I'll reply to " + email + ' within a day.', 'success');
           form.reset();
         } else {
           throw new Error(out.message || 'Relay rejected the submission');
