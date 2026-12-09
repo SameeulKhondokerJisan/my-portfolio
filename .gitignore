@@ -11,7 +11,8 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Claude Code local settings (keep shared settings.json tracked)
+# Claude Code settings hold local Mac paths and hooks; they stay on the Mac
+.claude/settings.json
 .claude/settings.local.json
 
 # LaTeX build artifacts
