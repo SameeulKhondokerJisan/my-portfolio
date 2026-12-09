@@ -27,10 +27,37 @@ class Collector(HTMLParser):
             if name in ("href", "src") and value:
                 self.refs.append((tag, value.strip()))
             if name == "srcset" and value:
-                for part in value.split(","):
-                    url = part.strip().split(" ")[0]
-                    if url:
-                        self.refs.append((tag, url))
+                for url in srcset_urls(value):
+                    self.refs.append((tag, url))
+
+
+def srcset_urls(value: str) -> list[str]:
+    """URLs in a srcset value. A URL can contain commas (data: URLs), so split the way the HTML
+    standard does: a URL runs to the next whitespace, and its descriptors run to the next comma."""
+    urls, pos, n = [], 0, len(value)
+    while pos < n:
+        while pos < n and (value[pos].isspace() or value[pos] == ","):
+            pos += 1
+        start = pos
+        while pos < n and not value[pos].isspace():
+            pos += 1
+        url = value[start:pos]
+        if url.endswith(","):
+            url = url.rstrip(",")
+        else:
+            depth = 0
+            while pos < n:
+                ch = value[pos]
+                pos += 1
+                if ch == "(":
+                    depth += 1
+                elif ch == ")" and depth:
+                    depth -= 1
+                elif ch == "," and not depth:
+                    break
+        if url:
+            urls.append(url)
+    return urls
 
 
 def parse(path: Path) -> Collector:
@@ -64,7 +91,8 @@ def check_page(root: Path, page: str, ids: dict) -> list[str]:
             page_ids = ids.get(target_page)
             if page_ids is None:
                 page_ids = ids[target_page] = parse(target).ids
-            if parts.fragment not in page_ids:
+            # Browsers percent-decode a fragment before matching it to an id (#caf%C3%A9 -> id="café").
+            if parts.fragment not in page_ids and unquote(parts.fragment) not in page_ids:
                 problems.append(f"{page}: <{tag}> anchor #{parts.fragment} not found in {target_page}")
     return problems
 
